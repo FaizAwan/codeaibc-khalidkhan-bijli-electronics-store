@@ -1,0 +1,169 @@
+<!DOCTYPE html><html lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bijli Electronics Store</title><meta name="description" content="Electronics, product filter, installment calculator"><style>
+:root{--bg:#060d24;--ink:#eaf1ff;--card:#0c1738;--line:#1e3268;--acc:#ffd400;--acc2:#38bdf8;--chip:#14265c;--onacc:#231a00--r:20px}*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;line-height:1.55}
+a{color:inherit;text-decoration:none}img,svg{max-width:100%}.wrap{width:min(1180px,92%);margin:auto}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--acc);color:var(--onacc,#fff);border:0;padding:.95rem 1.5rem;border-radius:999px;font-weight:800;cursor:pointer;font-size:1rem;min-height:52px;transition:.25s;box-shadow:0 12px 28px -10px var(--acc)}
+.btn:hover{transform:translateY(-3px) scale(1.02)}.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor;box-shadow:none}
+.chip{display:inline-block;padding:.4rem .9rem;border-radius:999px;background:var(--chip);font-weight:700;font-size:.85rem}
+.marquee{overflow:hidden;background:var(--acc);color:var(--onacc,#fff);padding:.7rem 0;font-weight:800;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 22s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(34px);transition:.8s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+.floaty{animation:floaty 5s ease-in-out infinite}@keyframes blob{0%,100%{border-radius:60% 40% 55% 45%}50%{border-radius:40% 60% 45% 55%}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.4rem;transition:.3s;transform-style:preserve-3d;will-change:transform}
+.card:hover{box-shadow:0 24px 45px -18px rgba(0,0,0,.35)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+section{padding:4.5rem 0}h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.05;letter-spacing:-.02em}h2{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin-bottom:.6rem}
+.sub{opacity:.82;max-width:640px}.price{font-size:1.35rem;font-weight:900;color:var(--acc2,var(--acc))}
+label{font-weight:700;display:block;margin:.8rem 0 .3rem}input,select,textarea{width:100%;padding:.9rem 1rem;border:2px solid var(--line);border-radius:14px;font:inherit;background:var(--card);color:var(--ink);min-height:52px}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--acc);outline-offset:1px}
+input[type=range]{padding:0;accent-color:var(--acc)}
+.slip{background:var(--ink);color:var(--bg);border-radius:var(--r);padding:1.5rem;position:sticky;top:90px}
+.slip .row{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:1px dashed rgba(127,127,127,.5)}
+.bookgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:1.5rem;align-items:start}
+.fbtn{padding:.65rem 1.15rem;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;cursor:pointer;min-height:48px;transition:.2s}
+.fbtn.on,.fbtn:hover{background:var(--acc);color:var(--onacc,#fff);border-color:var(--acc)}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.navin{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 0}.logo{font-weight:900;font-size:1.15rem}
+footer{padding:2.5rem 0;border-top:1px solid var(--line);opacity:.9}
+.sample{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+@media(max-width:760px){.bookgrid{grid-template-columns:1fr}.slip{position:static}section{padding:3rem 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+.hero{padding:5rem 0;background:radial-gradient(800px 450px at 80% -10%,#ffd40033,transparent),radial-gradient(700px 450px at 0% 110%,#2563eb44,transparent)}.bolt{font-size:8rem;display:inline-block;filter:drop-shadow(0 0 34px #ffd400);animation:zap 2.8s ease-in-out infinite}@keyframes zap{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(4deg) scale(1.08)}}.card:hover{border-color:var(--acc)}</style></head><body id="top"><nav><div class="wrap navin"><a class="logo" href="#top">⚡ BIJLI Electronics</a><div style="display:flex;gap:1.1rem;flex-wrap:wrap;font-weight:700"><a href="#products">Products</a><a href="#install">Qist Calculator</a><a href="#book">Order</a></div><a class="btn" style="padding:.6rem 1.1rem;min-height:48px" href="#book">Book Karein</a></div></nav><header class="hero"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;align-items:center">
+<div><span class="chip floaty">⚡ Cash ya qist — dono</span>
+<h1>Ghar ki bijli,<br><span style="color:var(--acc);text-shadow:0 0 26px #ffd40088">chamakti hui.</span></h1>
+<p class="sub">TV, AC, fridge, UPS — product chunein, qist ka hisaab khud lagayein, phir order karein.</p>
+<p style="margin-top:1.3rem;display:flex;gap:.8rem;flex-wrap:wrap"><a class="btn" href="#products">Products dekhein</a><a class="btn ghost" href="#install">Qist lagayein</a></p></div>
+<div style="text-align:center"><span class="bolt" data-par="-0.03">⚡</span>
+<div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap"><span class="chip floaty">📺 TV</span><span class="chip floaty">❄️ AC</span><span class="chip floaty">🔋 UPS</span></div></div>
+</div></header><div class="marquee" aria-hidden="true"><div>LED TV &nbsp;✦&nbsp; Inverter AC &nbsp;✦&nbsp; Refrigerator &nbsp;✦&nbsp; Washing Machine &nbsp;✦&nbsp; UPS &nbsp;✦&nbsp; Qist Available (Sample) &nbsp;✦&nbsp; LED TV &nbsp;✦&nbsp; Inverter AC &nbsp;✦&nbsp; Refrigerator &nbsp;✦&nbsp; Washing Machine &nbsp;✦&nbsp; UPS &nbsp;✦&nbsp; Qist Available (Sample) &nbsp;✦&nbsp; </div></div><section id="products"><div class="wrap"><h2>Products (Sample qeematein)</h2>
+<div style="display:flex;gap:.6rem;flex-wrap:wrap;margin:1.1rem 0">
+<button class="fbtn on" onclick="markOn(this);filterCards('cat','all')">Sab</button>
+<button class="fbtn" onclick="markOn(this);filterCards('cat','tv')">📺 TV</button>
+<button class="fbtn" onclick="markOn(this);filterCards('cat','cooling')">❄️ Cooling</button>
+<button class="fbtn" onclick="markOn(this);filterCards('cat','home')">🏠 Ghar</button>
+<button class="fbtn" onclick="markOn(this);filterCards('cat','power')">🔋 Power</button></div>
+<div class="grid"><article class="card reveal" data-tilt data-cat="tv"><div style="font-size:2.2rem">📺</div>
+<h3>LED TV 43 inch — Sample</h3><p style="opacity:.82">Full HD, smart apps (Sample model).</p>
+<p class="price" style="margin:.6rem 0">Rs 92,000 <span class="sample">Sample</span></p>
+<button class="btn" onclick="pickService(0)">Order karein</button></article><article class="card reveal" data-tilt data-cat="cooling"><div style="font-size:2.2rem">❄️</div>
+<h3>Inverter AC 1.5 Ton — Sample</h3><p style="opacity:.82">Bijli ki bachat wala inverter (Sample model).</p>
+<p class="price" style="margin:.6rem 0">Rs 185,000 <span class="sample">Sample</span></p>
+<button class="btn" onclick="pickService(1)">Order karein</button></article><article class="card reveal" data-tilt data-cat="cooling"><div style="font-size:2.2rem">🧊</div>
+<h3>Refrigerator 14 cu ft — Sample</h3><p style="opacity:.82">Bara freezer, kam bijli (Sample model).</p>
+<p class="price" style="margin:.6rem 0">Rs 128,000 <span class="sample">Sample</span></p>
+<button class="btn" onclick="pickService(2)">Order karein</button></article><article class="card reveal" data-tilt data-cat="home"><div style="font-size:2.2rem">🌀</div>
+<h3>Washing Machine Auto — Sample</h3><p style="opacity:.82">Khud dhulay, khud sukhay (Sample model).</p>
+<p class="price" style="margin:.6rem 0">Rs 78,000 <span class="sample">Sample</span></p>
+<button class="btn" onclick="pickService(3)">Order karein</button></article><article class="card reveal" data-tilt data-cat="home"><div style="font-size:2.2rem">♨️</div>
+<h3>Microwave Oven — Sample</h3><p style="opacity:.82">Garam aur grill dono (Sample model).</p>
+<p class="price" style="margin:.6rem 0">Rs 34,000 <span class="sample">Sample</span></p>
+<button class="btn" onclick="pickService(4)">Order karein</button></article><article class="card reveal" data-tilt data-cat="power"><div style="font-size:2.2rem">🔋</div>
+<h3>UPS + Battery Set — Sample</h3><p style="opacity:.82">Load shedding mein roshni barkarar (Sample).</p>
+<p class="price" style="margin:.6rem 0">Rs 96,000 <span class="sample">Sample</span></p>
+<button class="btn" onclick="pickService(5)">Order karein</button></article></div></div></section>
+<section id="install" style="background:var(--card)"><div class="wrap"><h2>🧮 Qist (Installment) Calculator</h2>
+<div class="bookgrid" style="margin-top:1.2rem"><div class="card">
+<label>Product</label><select id="iproduct"></select>
+<label>Advance (down payment): <b id="dpN">20%</b></label><input type="range" id="dp" min="0" max="80" step="5" value="20">
+<label>Qistein: <b id="mN2">12</b> mahine</label><input type="range" id="months" min="3" max="24" value="12"></div>
+<div class="card" style="text-align:center"><p class="sample">Mahina qist (Sample, baghair markup andaza)</p>
+<p class="price" id="instOut" style="font-size:2.4rem">Rs 0</p><p id="instNote"></p>
+<button class="btn" onclick="applyInst()">Qist plan slip mein lagayein</button></div></div></div></section><section id="book"><div class="wrap"><span class="chip">WhatsApp par confirm</span><h2>Order Form</h2>
+<p class="sub">Form bharein — live slip sath sath banti jayegi. Submit par poori tafseel WhatsApp <b>0305 8545286</b> par chali jayegi. Payment: JazzCash / Easypaisa / Cash (jahan suit kare).</p>
+<div class="bookgrid" style="margin-top:1.6rem"><form id="bform" class="card">
+<label>Aapka naam</label><input id="fname" required placeholder="Masalan: Ahmed Khan" autocomplete="name">
+<label>Mobile number</label><input id="fphone" required inputmode="tel" placeholder="03xx xxxxxxx" autocomplete="tel">
+<label>Product chunein</label><select id="fservice"></select>
+<label>Tareekh</label><input id="fdate" type="date">
+<label>Payment tareeqa</label><select id="fpay"><option>Cash</option><option>JazzCash</option><option>Easypaisa</option></select>
+<label>Note (optional)</label><textarea id="fnote" rows="3" placeholder="Koi khaas baat likhein"></textarea>
+<button class="btn" type="submit" style="margin-top:1.2rem;width:100%;justify-content:center">WhatsApp par bhejein →</button>
+<p class="sample" style="margin-top:.7rem">Qeematein Sample hain — asal qeemat dukaan/office se confirm hogi.</p></form>
+<aside class="slip" aria-live="polite"><h3 style="margin-bottom:.6rem">🧾 Live Slip</h3>
+<div class="row"><span>Business</span><b id="sBiz"></b></div>
+<div class="row"><span>Naam</span><b id="sName">—</b></div>
+<div class="row"><span>Chuna gaya</span><b id="sSvc">—</b></div>
+<div class="row"><span>Tafseel</span><b id="sDetail">—</b></div>
+<div class="row"><span>Tareekh</span><b id="sDate">—</b></div>
+<div class="row"><span>Payment</span><b id="sPay">Cash</b></div>
+<div class="row" style="font-size:1.2rem;border:0"><span>Andaza Total</span><b id="sTotal">Rs 0</b></div>
+<p style="opacity:.75;font-size:.85rem">Sample qeematein — final confirm WhatsApp par hoga.</p></aside></div></div></section><footer><div class="wrap"><b>Bijli Electronics Store</b> — Electronics — cash aur qist<br>WhatsApp: 0305 8545286 · Payment: JazzCash / Easypaisa / Cash<br><span class="sample">Sample website — qeematein aur tafseel asal business se confirm karein.</span></div></footer><script>
+/* ===== CLIENT SETTINGS / CONFIG — sirf yahan se badlein: business naam, WhatsApp, services/qeematein ===== */
+const CONFIG={
+ "business": "Bijli Electronics Store",
+ "whatsapp": "923058545286",
+ "display": "0305 8545286",
+ "services": [
+  {
+   "name": "LED TV 43 inch — Sample",
+   "price": 92000
+  },
+  {
+   "name": "Inverter AC 1.5 Ton — Sample",
+   "price": 185000
+  },
+  {
+   "name": "Refrigerator 14 cu ft — Sample",
+   "price": 128000
+  },
+  {
+   "name": "Washing Machine Auto — Sample",
+   "price": 78000
+  },
+  {
+   "name": "Microwave Oven — Sample",
+   "price": 34000
+  },
+  {
+   "name": "UPS + Battery Set — Sample",
+   "price": 96000
+  }
+ ]
+};
+
+const $=id=>document.getElementById(id), fmt=n=>"Rs "+Math.round(n).toLocaleString("en-PK");
+let slipTotal=0, slipDetail="";
+function setSlip(total,detail){slipTotal=total||0; if(detail!==undefined)slipDetail=detail; refresh();}
+function refresh(){const s=CONFIG.services[$("fservice").selectedIndex]||{name:"—",price:0};
+ $("sBiz").textContent=CONFIG.business; $("sName").textContent=$("fname").value||"—";
+ $("sSvc").textContent=s.name; $("sDetail").textContent=slipDetail||"—";
+ $("sDate").textContent=$("fdate").value||"—"; $("sPay").textContent=$("fpay").value;
+ $("sTotal").textContent=fmt(slipTotal||s.price||0);}
+function pickService(i,detail,total){$("fservice").selectedIndex=i; if(detail!==undefined)slipDetail=detail; if(total!==undefined)slipTotal=total; refresh();
+ document.getElementById("book").scrollIntoView({behavior:"smooth"});}
+document.addEventListener("DOMContentLoaded",()=>{
+ $("fservice").innerHTML=CONFIG.services.map(s=>`<option>${s.name} — ${fmt(s.price)} (Sample)</option>`).join("");
+ ["fname","fphone","fservice","fdate","fpay","fnote"].forEach(id=>$(id).addEventListener("input",()=>{if(id==="fservice"){slipTotal=0;slipDetail="";}refresh();}));
+ refresh(); if(window.onReady)onReady();
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.12});
+ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  document.querySelectorAll("[data-tilt]").forEach(el=>{
+   el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    el.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`;});
+   el.addEventListener("pointerleave",()=>el.style.transform="");});
+  addEventListener("scroll",()=>{document.querySelectorAll("[data-par]").forEach(el=>{el.style.transform=`translateY(${scrollY*parseFloat(el.dataset.par)}px)`;});},{passive:true});
+ }
+ $("bform").addEventListener("submit",e=>{e.preventDefault();const s=CONFIG.services[$("fservice").selectedIndex];
+  const lines=[`Assalam o Alaikum! ${CONFIG.business} — nayi booking/order`,`Naam: ${$("fname").value}`,`Mobile: ${$("fphone").value}`,
+   `Chuna gaya: ${s.name}`, slipDetail?`Tafseel: ${slipDetail}`:"", `Tareekh: ${$("fdate").value||"-"}`,
+   `Payment: ${$("fpay").value}`, `Andaza total (Sample): ${fmt(slipTotal||s.price)}`, $("fnote").value?`Note: ${$("fnote").value}`:""].filter(Boolean);
+  open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`,"_blank");});
+});
+function filterCards(attr,val){document.querySelectorAll(`[data-${attr}]`).forEach(c=>{c.style.display=(val==="all"||c.dataset[attr].split(" ").includes(val))?"":"none";});}
+function markOn(btn){btn.parentElement.querySelectorAll(".fbtn").forEach(b=>b.classList.remove("on"));btn.classList.add("on");}
+
+
+function calcInst(){const i=$("iproduct").selectedIndex,p=CONFIG.services[i].price,
+ dp=+$("dp").value,m=+$("months").value;
+ $("dpN").textContent=dp+"%";$("mN2").textContent=m;
+ const adv=p*dp/100, monthly=(p-adv)/m;
+ $("instOut").textContent=fmt(monthly);
+ $("instNote").textContent=`Advance ${fmt(adv)} + ${m} qistein (Sample)`;
+ return{i,total:p,detail:`Qist plan: advance ${fmt(adv)}, ${m} × ${fmt(monthly)} (Sample)`};}
+function applyInst(){const r=calcInst();pickService(r.i,r.detail,r.total);}
+function onReady(){$("iproduct").innerHTML=CONFIG.services.map(s=>`<option>${s.name} — ${fmt(s.price)}</option>`).join("");
+ ["iproduct","dp","months"].forEach(id=>$(id).addEventListener("input",calcInst));calcInst();}
+
+</script></body></html>
